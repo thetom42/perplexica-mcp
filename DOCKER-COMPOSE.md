@@ -14,17 +14,17 @@ The Perplexica MCP Server connects to a Perplexica search backend to provide AI-
 
 ## Step 1: Setup Local Perplexica Backend
 
-### 1.1 Clone and Configure Perplexica
+### 1.1 Clone and Configure Vane
 
 ```bash
-# Clone the main Perplexica repository
-git clone https://github.com/ItzCrazyKns/Perplexica.git
-cd Perplexica
-
-# Copy and configure the settings
-cp sample.config.toml config.toml
-# Edit config.toml with your API keys (OpenAI, etc.)
+# Clone the main Vane repository
+git clone https://github.com/ItzCrazyKns/Vane.git
+cd Vane
 ```
+
+Vane no longer uses a `config.toml` file — that was removed upstream. The API keys, models
+and SearXNG URL are set in the setup screen at http://localhost:3000 once the container is
+running.
 
 ### 1.2 Create Docker Network
 
