@@ -291,7 +291,7 @@ HTTP: http://localhost:3002/mcp/
 Create a `.env` file in the project root with your Perplexica configuration:
 
 ```env
-# Perplexica Backend Configuration
+# Vane Backend Configuration
 PERPLEXICA_BACKEND_URL=http://localhost:3000/api/search
 
 # Default Model Configuration (Optional)
@@ -310,7 +310,7 @@ PERPLEXICA_EMBEDDING_MODEL_NAME=text-embedding-3-small
 
 | Variable | Description | Default | Example |
 |----------|-------------|---------|---------|
-| `PERPLEXICA_BACKEND_URL` | URL to Perplexica search API | `http://localhost:3000/api/search` | `http://localhost:3000/api/search` |
+| `PERPLEXICA_BACKEND_URL` | URL to the Vane search API | `http://localhost:3000/api/search` | `http://localhost:3000/api/search` |
 | `PERPLEXICA_CHAT_MODEL_PROVIDER` | Default chat model provider | None | `openai`, `ollama`, `anthropic` |
 | `PERPLEXICA_CHAT_MODEL_NAME` | Default chat model name | None | `gpt-4o-mini`, `claude-3-sonnet` |
 | `PERPLEXICA_EMBEDDING_MODEL_PROVIDER` | Default embedding model provider | None | `openai`, `ollama` |
@@ -400,7 +400,7 @@ Both Docker configurations support environment variables:
 ```bash
 # Create .env file for Docker
 cat > .env << EOF
-PERPLEXICA_BACKEND_URL=http://perplexica-app:3000/api/search
+PERPLEXICA_BACKEND_URL=http://vane-app:3000/api/search
 EOF
 
 # Uncomment env_file in docker-compose.yml to use .env file
