@@ -200,12 +200,19 @@ You should see at least the following containers listed:
 
 ```bash
 # Test connection from MCP server to Vane backend
+# The search API requires both a chat model and an embedding model, so use the
+# providerId and key you got from GET /api/providers
 docker exec perplexica-mcp-http python -c "
 import urllib.request, json
 try:
     req = urllib.request.Request(
         'http://vane:3000/api/search',
-        data=json.dumps({'query':'test','sources':['web']}).encode(),
+        data=json.dumps({
+            'query': 'test',
+            'sources': ['web'],
+            'chatModel': {'providerId': 'YOUR_PROVIDER_ID', 'key': 'YOUR_CHAT_MODEL_KEY'},
+            'embeddingModel': {'providerId': 'YOUR_PROVIDER_ID', 'key': 'YOUR_EMBEDDING_MODEL_KEY'}
+        }).encode(),
         headers={'Content-Type': 'application/json'}
     )
     response = urllib.request.urlopen(req, timeout=10)
@@ -424,7 +431,12 @@ import urllib.request, json
 try:
     req = urllib.request.Request(
         'https://perplexica.my-domain.com/api/search',
-        data=json.dumps({'query':'test','sources':['web']}).encode(),
+        data=json.dumps({
+            'query': 'test',
+            'sources': ['web'],
+            'chatModel': {'providerId': 'YOUR_PROVIDER_ID', 'key': 'YOUR_CHAT_MODEL_KEY'},
+            'embeddingModel': {'providerId': 'YOUR_PROVIDER_ID', 'key': 'YOUR_EMBEDDING_MODEL_KEY'}
+        }).encode(),
         headers={'Content-Type': 'application/json'}
     )
     response = urllib.request.urlopen(req, timeout=60)
