@@ -215,7 +215,7 @@ try:
         }).encode(),
         headers={'Content-Type': 'application/json'}
     )
-    response = urllib.request.urlopen(req, timeout=10)
+    response = urllib.request.urlopen(req, timeout=60)
     print('✓ Connection successful:', response.status)
 except Exception as e:
     print('✗ Connection failed:', e)
