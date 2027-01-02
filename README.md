@@ -1,6 +1,6 @@
 # Perplexica MCP Server
 
-A Model Context Protocol (MCP) server that provides search functionality using Perplexica's AI-powered search engine.
+A Model Context Protocol (MCP) server that provides search functionality using Vane's AI-powered search engine (formerly Perplexica).
 
 ## Features
 
@@ -47,6 +47,14 @@ This ensures consistency, reproducibility, and proper version control for all de
 If you are not using Claude Code, you can develop normally using your preferred tools and IDE. The container-use requirement does not apply to regular development workflows.
 
 ## Installation
+
+### Prerequisites
+
+This server talks to a running **Vane** instance (formerly Perplexica) over its search API, so
+one has to be running and reachable before the server will return anything.
+
+- Vane upstream: https://github.com/ItzCrazyKns/Vane (the old `ItzCrazyKns/Perplexica` URL redirects here)
+- A step-by-step install write-up, with a check after each step: https://vaneai.org/install/
 
 ### From PyPI (Recommended)
 
@@ -264,7 +272,7 @@ HTTP: http://localhost:3002/mcp/
 ### Configuration Notes
 
 1. **Path Configuration**: Replace `/path/to/perplexica-mcp/` with the actual path to your installation
-2. **Perplexica URL**: Ensure `PERPLEXICA_BACKEND_URL` points to your running Perplexica instance
+2. **Backend URL**: Ensure `PERPLEXICA_BACKEND_URL` points to your running Vane instance (the environment variable keeps its original name)
 3. **Transport Selection**:
    - Use **stdio** for most MCP clients (Claude Desktop, Cursor)
    - Use **SSE** for web-based clients or real-time applications
@@ -274,7 +282,7 @@ HTTP: http://localhost:3002/mcp/
 ### Troubleshooting
 
 - **Server not starting**: Check that `uvx` (or `uv` for source) is installed and the path is correct
-- **Connection refused**: Verify Perplexica is running and accessible at the configured URL
+- **Connection refused**: Verify Vane is running and accessible at the configured URL. If it answers but every response comes back with no sources and no error, and you pointed Vane at your own SearXNG instance, that instance needs its JSON output format enabled — see https://vaneai.org/searxng/
 - **Permission errors**: Ensure the MCP client has permission to execute the server command
 - **Environment variables**: Check that `PERPLEXICA_BACKEND_URL` is properly set
 
@@ -283,7 +291,7 @@ HTTP: http://localhost:3002/mcp/
 Create a `.env` file in the project root with your Perplexica configuration:
 
 ```env
-# Perplexica Backend Configuration
+# Vane Backend Configuration
 PERPLEXICA_BACKEND_URL=http://localhost:3000/api/search
 
 # Default Model Configuration (Optional)
@@ -302,7 +310,7 @@ PERPLEXICA_EMBEDDING_MODEL_NAME=text-embedding-3-small
 
 | Variable | Description | Default | Example |
 |----------|-------------|---------|---------|
-| `PERPLEXICA_BACKEND_URL` | URL to Perplexica search API | `http://localhost:3000/api/search` | `http://localhost:3000/api/search` |
+| `PERPLEXICA_BACKEND_URL` | URL to the Vane search API | `http://localhost:3000/api/search` | `http://localhost:3000/api/search` |
 | `PERPLEXICA_CHAT_MODEL_PROVIDER` | Default chat model provider | None | `openai`, `ollama`, `anthropic` |
 | `PERPLEXICA_CHAT_MODEL_NAME` | Default chat model name | None | `gpt-4o-mini`, `claude-3-sonnet` |
 | `PERPLEXICA_EMBEDDING_MODEL_PROVIDER` | Default embedding model provider | None | `openai`, `ollama` |
@@ -353,7 +361,7 @@ The server includes Docker support with multiple transport configurations for co
 ### Prerequisites
 
 - Docker and Docker Compose installed
-- External Docker network named `backend` (for integration with Perplexica)
+- External Docker network named `backend` (for integration with Vane)
 
 ### Create External Network
 
@@ -392,7 +400,7 @@ Both Docker configurations support environment variables:
 ```bash
 # Create .env file for Docker
 cat > .env << EOF
-PERPLEXICA_BACKEND_URL=http://perplexica-app:3000/api/search
+PERPLEXICA_BACKEND_URL=http://vane-app:3000/api/search
 EOF
 
 # Uncomment env_file in docker-compose.yml to use .env file
@@ -426,22 +434,22 @@ docker logs perplexica-mcp-http
 docker logs perplexica-mcp-sse
 ```
 
-### Integration with Perplexica
+### Integration with Vane
 
-The Docker setup assumes Perplexica is running in the same Docker network:
+The Docker setup assumes Vane is running in the same Docker network:
 
 ```yaml
-# Example Perplexica service in the same compose file
+# Example Vane service in the same compose file
 services:
-  perplexica-app:
-    # ... your Perplexica configuration
+  vane-app:
+    # ... your Vane configuration
     networks:
       - backend
   
   perplexica-mcp:
     # ... MCP server configuration
     environment:
-      - PERPLEXICA_BACKEND_URL=http://perplexica-app:3000/api/search
+      - PERPLEXICA_BACKEND_URL=http://vane-app:3000/api/search
     networks:
       - backend
 ```
@@ -450,7 +458,7 @@ services:
 
 - Both containers use `restart: unless-stopped` for reliability
 - Health checks ensure service availability
-- External network allows integration with existing Perplexica deployments
+- External network allows integration with existing Vane deployments
 - Security best practices implemented in Dockerfile
 
 ## Available Tools
